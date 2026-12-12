@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eeece5">
+    <meta name="description" content="The Arduino-powered sewer inspection rover, photographed on the bench and shown in CAD and live inspection dashboards.">
+    <title>Sewage Bot | Prathvi Raj M V</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="wordmark" href="index.html">
+            <span class="brand-mark" aria-hidden="true">PR</span>
+            <span>Prathvi Raj <small>M V</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#projects">Work</a>
+            <a href="snake-robot.html">Snake Robot</a>
+            <a href="underwater-rov.html">Underwater ROV</a>
+            <a href="sewage-bot.html" aria-current="page">Sewage Bot</a>
+            <a href="papers.html">Papers</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <a class="header-contact" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+</header>
+<main id="main">
+    <div class="page-intro">
+        <div class="container case-intro">
+            <div>
+                <p class="eyebrow">PIPE INSPECTION / COMPUTER VISION</p>
+                <h1>Sewer Inspection Rover<span>.</span></h1>
+                <p>An Arduino rover with two pan-tilt cameras and a three-servo inspection arm. Its dashboard uses YOLO to flag possible pipe defects and shows depth and motion from the live feed.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="#sewage-gallery">View all 11 images <span aria-hidden="true">↓</span></a>
+                    <a class="btn btn-secondary" href="https://github.com/Prathviraj-mv/Underground-drainage-and-sewer-Health-Monitoring-Robot" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <img class="case-image" src="images/sewer-inspection/rover-prototype.webp" alt="Sewer rover prototype with a blue camera mount on a red and black wheeled chassis" fetchpriority="high">
+        </div>
+    </div>
+    <section class="section-wrap" id="sewage-gallery" aria-labelledby="sewage-gallery-title" data-gallery>
+        <div class="container">
+            <div class="section-heading">
+                <h2 class="section-title" id="sewage-gallery-title">Build and test gallery<span>.</span></h2>
+            </div>
+            <div class="gallery-toolbar" hidden>
+                <div class="filter-list" role="group" aria-label="Filter sewage rover images">
+                    <button type="button" data-filter="All" aria-pressed="true">All</button>
+                    <button type="button" data-filter="Hardware" aria-pressed="false">Hardware</button>
+                    <button type="button" data-filter="CAD" aria-pressed="false">CAD</button>
+                    <button type="button" data-filter="Dashboard" aria-pressed="false">Dashboard</button>
+                </div>
+                <p class="gallery-count" aria-live="polite"></p>
+            </div>
+            <div class="gallery-grid">
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/sewage%20bot/IMG20261204000619.jpg" class="gallery-image" aria-label="Enlarge Assembled rover">
+                        <img src="images/sewage%20bot/IMG20261204000619.jpg" width="1483" height="1113" alt="The wheeled sewer rover with its blue and yellow camera mount on a test bench" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Assembled rover</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/sewage%20bot/IMG20261204000641.jpg" class="gallery-image" aria-label="Enlarge Chassis from above">
+                        <img src="images/sewage%20bot/IMG20261204000641.jpg" width="1463" height="1097" alt="Overhead view of the rover wheels, camera mount, and exposed electronics" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Chassis from above</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/sewage%20bot/IMG20261204000759.jpg" class="gallery-image" aria-label="Enlarge Raised inspection arm">
+                        <img src="images/sewage%20bot/IMG20261204000759.jpg" width="1106" height="1475" alt="Side view of the sewer rover with its inspection arm extended upward" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Raised inspection arm</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/sewage%20bot/IMG20261204000802.jpg" class="gallery-image" aria-label="Enlarge Raised arm from the front">
+                        <img src="images/sewage%20bot/IMG20261204000802.jpg" width="816" height="1089" alt="Front view of the rover with its inspection arm extended" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Raised arm from the front</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="CAD">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-03%20103240.png" class="gallery-image" aria-label="Enlarge Chassis CAD, top view">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-03%20103240.png" width="1163" height="451" alt="Top-view CAD model of the rover chassis and wheels" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Chassis CAD, top view</h3><p>CAD</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="CAD">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-03%20105910.png" class="gallery-image" aria-label="Enlarge Rover CAD assembly">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-03%20105910.png" width="905" height="596" alt="Perspective CAD model of the rover with its articulated inspection arm" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Rover CAD assembly</h3><p>CAD</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="CAD">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-03%20170500.png" class="gallery-image" aria-label="Enlarge Annotated chassis layout">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-03%20170500.png" width="586" height="348" alt="Top-view CAD layout with lines marking connections across the chassis" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Annotated chassis layout</h3><p>CAD</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Dashboard">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-04%20041439.png" class="gallery-image" aria-label="Enlarge Camera and depth preview">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-04%20041439.png" width="1902" height="962" alt="Dashboard showing the camera feed beside a colour-coded depth image" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Camera and depth preview</h3><p>Dashboard</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Dashboard">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-04%20041455.png" class="gallery-image" aria-label="Enlarge Depth and motion views">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-04%20041455.png" width="1896" height="970" alt="Dashboard panels showing a depth map, motion visualization, and the camera feed" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Depth and motion views</h3><p>Dashboard</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Dashboard">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-04%20100934.png" class="gallery-image" aria-label="Enlarge Simulated neuromorphic vision">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-04%20100934.png" width="585" height="915" alt="An event-style motion visualization above its source camera image" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Simulated neuromorphic vision</h3><p>Dashboard</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Dashboard">
+                    <a href="images/sewage%20bot/Screenshot%202026-12-04%20103547.png" class="gallery-image" aria-label="Enlarge Live pipe inspection">
+                        <img src="images/sewage%20bot/Screenshot%202026-12-04%20103547.png" width="1906" height="967" alt="Inspection dashboard with detection boxes over the camera view inside a pipe" loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Live pipe inspection</h3><p>Dashboard</p></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>Prathvi Raj M V</span>
+        <div class="footer-links">
+            <a href="index.html#projects">Work</a>
+            <a href="papers.html">Papers</a>
+        </div>
+        <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+</footer>
+</body>
+</html>

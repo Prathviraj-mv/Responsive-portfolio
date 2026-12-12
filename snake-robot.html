@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eeece5">
+    <meta name="description" content="Field trials, CAD drawings, perception experiments, and outdoor footage of the articulated wheeled snake robot.">
+    <title>Articulated Snake Robot | Prathvi Raj M V</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="wordmark" href="index.html">
+            <span class="brand-mark" aria-hidden="true">PR</span>
+            <span>Prathvi Raj <small>M V</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#projects">Work</a>
+            <a href="snake-robot.html" aria-current="page">Snake Robot</a>
+            <a href="underwater-rov.html">Underwater ROV</a>
+            <a href="sewage-bot.html">Sewage Bot</a>
+            <a href="papers.html">Papers</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <a class="header-contact" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+</header>
+<main id="main">
+    <div class="page-intro">
+        <div class="container">
+            <a class="text-link breadcrumb" href="index.html#projects"><span aria-hidden="true">←</span> Selected work</a>
+            <div class="case-intro">
+                <div>
+                    <p class="eyebrow">LOCOMOTION · PERCEPTION · PROTOTYPING</p>
+                    <h1>Articulated<br>Snake Robot<span>.</span></h1>
+                    <p>A narrow, wheeled robot that bends sideways and vertically. The prototype explores how a segmented chassis can negotiate terrain that is awkward for a rigid rover.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#field-video">Watch field test <span aria-hidden="true">↓</span></a>
+                        <a class="btn btn-secondary" href="papers.html#snake-paper">Design paper <span aria-hidden="true">↗</span></a>
+                        <a class="btn btn-secondary" href="papers.html#snake-perception-paper">Perception paper <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <img class="case-image" src="images/snake-robot/boulder-climb.webp" alt="The snake robot spans grass and a boulder, with its front sensor elevated" fetchpriority="high">
+            </div>
+        </div>
+    </div>
+    <section class="section-wrap field-section" id="field-video">
+        <div class="container field-grid">
+            <div>
+                <p class="eyebrow">OUTDOOR FOOTAGE</p>
+                <h2 class="section-title">Grass trial<span>.</span></h2>
+                <p>Watch the articulated prototype in motion outdoors.</p>
+                <a class="text-link" href="images/snake-robot/grass2.mp4">Open the MP4 <span aria-hidden="true">↗</span></a>
+            </div>
+            <video controls playsinline preload="none" poster="images/snake-robot/grass-video-poster.webp" aria-label="Snake robot grass trial">
+                <source src="images/snake-robot/grass2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+    <section class="section-wrap" id="robot-gallery" data-gallery>
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="eyebrow">PROJECT GALLERY</p><h2 class="section-title">From CAD to field<span>.</span></h2></div>
+            </div>
+            <div class="gallery-toolbar" hidden>
+                <div class="filter-list" role="group" aria-label="Filter project images"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Field trials" aria-pressed="false">Field trials</button><button type="button" data-filter="Perception" aria-pressed="false">Perception</button><button type="button" data-filter="Hardware" aria-pressed="false">Hardware</button><button type="button" data-filter="Mechanical design" aria-pressed="false">Mechanical design</button></div>
+                <p class="gallery-count" aria-live="polite"></p>
+            </div>
+            <div class="gallery-grid">
+                <figure class="gallery-tile" data-category="Field trials">
+                    <a href="images/snake-robot/boulder-climb.webp" class="gallery-image" aria-label="Enlarge Boulder climb">
+                        <img src="images/snake-robot/boulder-climb.webp" alt="The articulated prototype with its front wheels and camera mount raised on a boulder." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Boulder climb</h3><p>Field trials</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Field trials">
+                    <a href="images/snake-robot/grass-overhead.webp" class="gallery-image" aria-label="Enlarge Grass trial, overhead">
+                        <img src="images/snake-robot/grass-overhead.webp" alt="Full-length overhead view of the prototype on grass." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Grass trial, overhead</h3><p>Field trials</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Field trials">
+                    <a href="images/snake-robot/rocky-terrain.webp" class="gallery-image" aria-label="Enlarge Rocky terrain">
+                        <img src="images/snake-robot/rocky-terrain.webp" alt="The robot curved between rocks on uneven ground." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Rocky terrain</h3><p>Field trials</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Field trials">
+                    <a href="images/snake-robot/boulder-approach.webp" class="gallery-image" aria-label="Enlarge Approaching the boulder">
+                        <img src="images/snake-robot/boulder-approach.webp" alt="The front wheel and segments angled upward against the rock." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Approaching the boulder</h3><p>Field trials</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Field trials">
+                    <a href="images/snake-robot/mixed-terrain.webp" class="gallery-image" aria-label="Enlarge Dirt and vegetation">
+                        <img src="images/snake-robot/mixed-terrain.webp" alt="A full-length view of the robot spanning bare dirt and ground cover." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Dirt and vegetation</h3><p>Field trials</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/boulder-reference.webp" class="gallery-image" aria-label="Enlarge Field reference image">
+                        <img src="images/snake-robot/boulder-reference.webp" alt="The boulder and surrounding terrain photographed at ground level." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Field reference image</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/terrain-point-cloud.webp" class="gallery-image" aria-label="Enlarge Camera path and point cloud">
+                        <img src="images/snake-robot/terrain-point-cloud.webp" alt="Estimated camera trajectory over a reconstructed terrain point cloud." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Camera path and point cloud</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/terrain-mesh-textured.webp" class="gallery-image" aria-label="Enlarge Textured terrain mesh">
+                        <img src="images/snake-robot/terrain-mesh-textured.webp" alt="Surface reconstruction of the boulder and grass with photographic textures." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Textured terrain mesh</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/terrain-mesh-wireframe.webp" class="gallery-image" aria-label="Enlarge Terrain mesh wireframe">
+                        <img src="images/snake-robot/terrain-mesh-wireframe.webp" alt="Triangulated terrain surface displayed as an orange wireframe." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Terrain mesh wireframe</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/depth-obstacle.webp" class="gallery-image" aria-label="Enlarge Obstacle detection and depth">
+                        <img src="images/snake-robot/depth-obstacle.webp" alt="Side-by-side detection boxes and estimated depth for a rock and bush." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Obstacle detection and depth</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/depth-close-range.webp" class="gallery-image" aria-label="Enlarge Close-range depth estimate">
+                        <img src="images/snake-robot/depth-close-range.webp" alt="Side-by-side camera view and estimated depth of a nearby rock." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Close-range depth estimate</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Perception">
+                    <a href="images/snake-robot/depth-vegetation.webp" class="gallery-image" aria-label="Enlarge Vegetation and depth">
+                        <img src="images/snake-robot/depth-vegetation.webp" alt="Depth estimates and detection boxes for a rock and potted plants." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Vegetation and depth</h3><p>Perception</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/snake-robot/bench-articulation.webp" class="gallery-image" aria-label="Enlarge Bench articulation">
+                        <img src="images/snake-robot/bench-articulation.webp" alt="Overhead view of the wired mechanical assembly bent into a U-shape." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Bench articulation</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Hardware">
+                    <a href="images/snake-robot/bench-wiring.webp" class="gallery-image" aria-label="Enlarge Wiring and drivetrain">
+                        <img src="images/snake-robot/bench-wiring.webp" alt="Close-up of wheels, joints, and wiring across adjacent segments." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Wiring and drivetrain</h3><p>Hardware</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Mechanical design">
+                    <a href="images/snake-robot/cad-articulated.webp" class="gallery-image" aria-label="Enlarge Articulated CAD assembly">
+                        <img src="images/snake-robot/cad-articulated.webp" alt="Perspective CAD view of the wheeled assembly in a curved configuration." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Articulated CAD assembly</h3><p>Mechanical design</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Mechanical design">
+                    <a href="images/snake-robot/cad-side-profile.webp" class="gallery-image" aria-label="Enlarge CAD side profile">
+                        <img src="images/snake-robot/cad-side-profile.webp" alt="Side elevation of the full straightened assembly." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>CAD side profile</h3><p>Mechanical design</p></figcaption>
+                </figure>
+                <figure class="gallery-tile" data-category="Mechanical design">
+                    <a href="images/snake-robot/mechanical-drawing.webp" class="gallery-image" aria-label="Enlarge Dimensioned assembly drawing">
+                        <img src="images/snake-robot/mechanical-drawing.webp" alt="Side and top drawings of the straightened chassis with dimensions." loading="lazy" decoding="async">
+                        <span aria-hidden="true">⤢</span>
+                    </a>
+                    <figcaption><h3>Dimensioned assembly drawing</h3><p>Mechanical design</p></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>Prathvi Raj M V</span>
+        <div class="footer-links">
+            <a href="index.html#projects">Work</a>
+            <a href="papers.html">Papers</a>
+        </div>
+        <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,72 +1,8 @@
-// Mobile Menu Toggle
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-const navLinks = document.querySelector('.nav-links');
-
-if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        mobileMenuBtn.classList.toggle('active');
-    });
-}
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        if (mobileMenuBtn) {
-            mobileMenuBtn.classList.remove('active');
-        }
-    });
-});
-
-// Typing Effect for Hero Tagline
-const heroTagline = document.querySelector('.hero-tagline');
-const taglineText = heroTagline ? heroTagline.textContent : '';
-if (heroTagline) heroTagline.textContent = 'Robotics · ML';
-const taglines = [
-    'Robotics · Firmware · Machine Learning · AI',
-    'Embedded Systems & Intelligent Control',
-    'Building Autonomous Machines',
-    'From CAD to Real-World Systems'
-];
-taglines[0] = 'Robotics · ML';
-taglines.length = 1;
-let taglineIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typingSpeed = 100;
-
-function typeTagline() {
-    if (!heroTagline) return;
-    
-    const currentTagline = taglines[taglineIndex];
-    
-    if (isDeleting) {
-        heroTagline.textContent = currentTagline.substring(0, charIndex - 1);
-        charIndex--;
-        typingSpeed = 50;
-    } else {
-        heroTagline.textContent = currentTagline.substring(0, charIndex + 1);
-        charIndex++;
-        typingSpeed = 100;
-    }
-    
-    if (!isDeleting && charIndex === currentTagline.length) {
-        isDeleting = true;
-        typingSpeed = 2000; // Pause at end
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        taglineIndex = (taglineIndex + 1) % taglines.length;
-        typingSpeed = 500; // Pause before typing next
-    }
-    
-    setTimeout(typeTagline, typingSpeed);
-}
-
-// Keep the hero speciality line fixed so it is immediately readable.
-
 // Portfolio projects - ordered to highlight the strongest robotics, firmware, and AI work.
 const portfolioProjects = [
+    ['Underground Drainage and Sewer Inspection Rover', 'Arduino rover with two pan-tilt cameras, a three-servo inspection arm, and live pipe-defect detection.', 'Underground-drainage-and-sewer-Health-Monitoring-Robot'],
+    ['Vision-Guided Fruit Harvesting Robot', 'Mobile apple-harvesting prototype that combines camera-based detection, inverse kinematics, and real-time hardware control.', 'Vision-Guided-Mobile-Platform-with-Hybrid-Robotic-Workspace-for-Autonomous-Fruit-Harvesting'],
+    ['6-DOF Robotic Arm', 'Custom robotic manipulator with forward and inverse kinematics, trajectory planning, and embedded control.', '6dof-arm'],
     ['Rocket Flight Controller PCB', 'Custom Raspberry Pi Pico flight-controller PCB for model rockets, avionics testing, and embedded control systems.', 'Rocket-Flight-Controller-RFC-PCB'],
     ['CHIMAERA A1 - 5DOF Robotic Arm', 'Custom 5-DOF arm using RAMPS stepper control, magnetic encoder feedback, and inverse kinematics.', 'CHIMAERA-A1-----Open-source-5-DOF-Robotic-arm'],
     ['Active Fin Stabilization Flight Controller', 'Real-time active-fin control system for model rocketry using onboard sensor data and embedded processing.', 'Flight-controller-for-Active-fin-stabilization-in-Rocketry'],
@@ -85,6 +21,8 @@ const portfolioProjects = [
 ];
 
 const projectReadmeDetails = {
+    'Underground-drainage-and-sewer-Health-Monitoring-Robot': 'Built for SUSTAINIQ 2026. A Python dashboard combines live camera feeds with YOLO defect detection, relative depth from Depth Anything V2, simulated neuromorphic vision, and optical flow. The operator can steer the Arduino rover and position its three-servo arm while inspecting the pipe.',
+    'Vision-Guided-Mobile-Platform-with-Hybrid-Robotic-Workspace-for-Autonomous-Fruit-Harvesting': 'A camera detects apples for a three-degree-of-freedom revolute-prismatic-revolute manipulator. The controller uses inverse kinematics to position the arm and supports manual operation alongside autonomous scanning and picking.',
     'Rocket-Flight-Controller-RFC-PCB': 'The board is designed around a Raspberry Pi Pico for experimental aerospace work, model rockets, avionics testing, and embedded-control prototyping. The project focuses on a compact custom PCB foundation for future real-time flight instrumentation and control loops.',
     'CHIMAERA-A1-----Open-source-5-DOF-Robotic-arm': 'CHIMAERA is a five-joint articulated manipulator for precision movement, automation experiments, and control-system learning. It combines a 360-degree base with stepper actuation, high-torque servo joints, magnetic encoder feedback, and inverse kinematics for accurate positioning.',
     'Flight-controller-for-Active-fin-stabilization-in-Rocketry': 'This active-fin-control system addresses the limitations of passive fins under crosswinds and trajectory disturbances. An STM32 flight controller processes onboard sensor data in real time and drives fin-mounted servos to support stable, controlled high-power flight.',
@@ -103,6 +41,9 @@ const projectReadmeDetails = {
 };
 
 const projectImages = {
+    'Underground-drainage-and-sewer-Health-Monitoring-Robot': ['images/sewer-inspection/rover-prototype.webp', 'images/sewer-inspection/rover-cad.webp', 'images/sewer-inspection/pipe-inspection.webp'],
+    'Vision-Guided-Mobile-Platform-with-Hybrid-Robotic-Workspace-for-Autonomous-Fruit-Harvesting': ['images/fruit-harvesting/apple-harvester.webp', 'images/fruit-harvesting/manipulator-cad.webp'],
+    '6dof-arm': ['images/6dof-robotic-arm/Screenshot 2025-12-06 163011.png', 'images/6dof-robotic-arm/Screenshot 2025-12-04 160019.png'],
     'Rocket-Flight-Controller-RFC-PCB': ['images/rocket-flight-controller-pcb/Screenshot 2026-05-21 202211.png', 'images/rocket-flight-controller-pcb/Screenshot 2026-05-21 202656.png'],
     'CHIMAERA-A1-----Open-source-5-DOF-Robotic-arm': ['images/chimaera-5dof-robotic-arm/IMG_20250628_210058.jpg', 'images/chimaera-5dof-robotic-arm/RENDER1.PNG'],
     'Flight-controller-for-Active-fin-stabilization-in-Rocketry': ['images/active-fin-stabilization/IMG_20250222_185927.jpg', 'images/active-fin-stabilization/IMG_20250530_203337.jpg'],
@@ -127,219 +68,176 @@ const alternateThumbnails = new Set([
     'Automatic-Railway-Track-Inspection-and-Monitoring-robot-ARIM'
 ]);
 
+
 const projectsGrid = document.querySelector('.projects-grid');
+
 if (projectsGrid) {
     projectsGrid.innerHTML = portfolioProjects.map(([title, description, repository], index) => {
-        const thumbnail = projectImages[repository]?.[alternateThumbnails.has(repository) ? 1 : 0];
+        const thumbnail = projectImages[repository][alternateThumbnails.has(repository) ? 1 : 0];
         return `
-        <button class="project-card" type="button" data-project-index="${index}" aria-label="View details for ${title}">
-            <div class="project-image">
-                ${thumbnail
-                    ? `<img class="project-thumbnail" src="${encodeURI(thumbnail)}" alt="${title} thumbnail">`
-                    : `<div class="wireframe-placeholder"><span>Project ${String(index + 1).padStart(2, '0')}</span></div>`}
-            </div>
-            <div class="project-info">
-                <h3>${title}</h3>
-                <p>${description}</p>
-                <span class="project-link">View project <span aria-hidden="true">↗</span></span>
-            </div>
-        </button>
-    `;
+            <button class="project-card" type="button" data-project-index="${index}" aria-haspopup="dialog">
+                <div class="project-image">
+                    <img src="${encodeURI(thumbnail)}" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3>${title}</h3>
+                    <p>${description}</p>
+                    <span class="project-link">View project <span aria-hidden="true">↗</span></span>
+                </div>
+            </button>`;
     }).join('');
-}
 
-const projectModal = document.createElement('div');
-projectModal.className = 'project-modal';
-projectModal.setAttribute('aria-hidden', 'true');
-projectModal.innerHTML = `
-    <div class="project-modal__backdrop" data-close-modal></div>
-    <section class="project-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-        <button class="project-modal__close" type="button" aria-label="Close project details" data-close-modal>×</button>
-        <div class="project-modal__gallery" aria-label="Project image placeholders">
-            <div class="project-modal__image"><img alt="" hidden><span>Image 01</span></div>
-            <div class="project-modal__image"><img alt="" hidden><span>Image 02</span></div>
+    const projectDialog = document.createElement('dialog');
+    projectDialog.className = 'project-dialog';
+    projectDialog.setAttribute('aria-labelledby', 'project-dialog-title');
+    projectDialog.innerHTML = `
+        <div class="dialog-bar">
+            <h2 id="project-dialog-title"></h2>
+            <button class="dialog-close" type="button" aria-label="Close project details" autofocus>×</button>
         </div>
-        <div class="project-modal__content">
-            <p class="project-modal__eyebrow">Project overview</p>
-            <h3 id="project-modal-title"></h3>
-            <p class="project-modal__description"></p>
-            <p class="project-modal__details"></p>
-            <a class="btn btn-primary project-modal__readme" target="_blank" rel="noopener noreferrer">Read the README</a>
-        </div>
-    </section>
-`;
-document.body.appendChild(projectModal);
+        <div class="project-dialog-gallery"></div>
+        <div class="project-dialog-content">
+            <p></p>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span></span> <span aria-hidden="true">↗</span></a>
+        </div>`;
+    document.body.append(projectDialog);
 
-function openProjectModal(index) {
-    const [title, description, repository] = portfolioProjects[index];
-    projectModal.querySelector('#project-modal-title').textContent = title;
-    projectModal.querySelector('.project-modal__description').textContent = description;
-    projectModal.querySelector('.project-modal__details').textContent = projectReadmeDetails[repository] || description;
-    projectModal.querySelector('.project-modal__readme').href = `https://github.com/Prathviraj-mv/${repository}`;
-    const images = projectImages[repository] || [];
-    projectModal.querySelectorAll('.project-modal__image').forEach((imagePanel, imageIndex) => {
-        const image = imagePanel.querySelector('img');
-        const label = imagePanel.querySelector('span');
-        const source = images[imageIndex];
-        if (source) {
+    function openProject(index) {
+        const [title, description, repository] = portfolioProjects[index];
+        projectDialog.querySelector('h2').textContent = title;
+        projectDialog.querySelector('p').textContent = projectReadmeDetails[repository] || description;
+        const readme = projectDialog.querySelector('.btn');
+        const hasReadme = repository !== '6dof-arm';
+        readme.href = hasReadme ? `https://github.com/Prathviraj-mv/${repository}` : 'https://github.com/Prathviraj-mv';
+        readme.querySelector('span').textContent = hasReadme ? 'Read the README' : 'View GitHub profile';
+
+        const images = projectImages[repository].map((source, imageIndex) => {
+            const image = new Image();
             image.src = encodeURI(source);
-            image.alt = `${title} - image ${imageIndex + 1}`;
-            image.hidden = false;
-            label.hidden = true;
-        } else {
-            image.removeAttribute('src');
-            image.alt = '';
-            image.hidden = true;
-            label.hidden = false;
-            label.textContent = `Image ${String(imageIndex + 1).padStart(2, '0')} coming soon`;
-        }
-    });
-    projectModal.classList.add('is-open');
-    projectModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    projectModal.querySelector('.project-modal__close').focus();
-}
-
-projectsGrid?.addEventListener('click', (event) => {
-    const card = event.target.closest('.project-card');
-    if (card) openProjectModal(Number(card.dataset.projectIndex));
-});
-
-projectModal.addEventListener('click', (event) => {
-    if (event.target.matches('[data-close-modal]')) {
-        projectModal.classList.remove('is-open');
-        projectModal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-    }
-});
-
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && projectModal.classList.contains('is-open')) {
-        projectModal.classList.remove('is-open');
-        projectModal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-    }
-});
-
-// Scroll Animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('animate');
-            entry.target.classList.add('cad-visible');
-        }
-    });
-}, observerOptions);
-
-// Observe regular sections. The projects section can be taller than a mobile
-// viewport, so a percentage-based observer threshold may never be reached;
-// its cards are observed individually below instead.
-document.querySelectorAll('section:not(.projects-section)').forEach(section => {
-    section.classList.add('fade-in');
-    observer.observe(section);
-});
-
-// Observe project cards
-document.querySelectorAll('.project-card').forEach(card => {
-    card.classList.add('slide-up');
-    observer.observe(card);
-});
-
-// Observe skill tags
-document.querySelectorAll('.skill-tag').forEach((tag, index) => {
-    tag.classList.add('slide-up');
-    tag.style.animationDelay = `${index * 0.1}s`;
-    observer.observe(tag);
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const headerOffset = 80;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// Navbar background on scroll
-const navbar = document.querySelector('.navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-// Counter Animation for Stats
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
-    
-    function updateCounter() {
-        start += increment;
-        if (start < target) {
-            element.textContent = Math.floor(start);
-            requestAnimationFrame(updateCounter);
-        } else {
-            element.textContent = target;
-        }
-    }
-    
-    updateCounter();
-}
-
-// Observe stats section for counter animation
-const statsSection = document.querySelector('.stats-section');
-if (statsSection) {
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const counters = entry.target.querySelectorAll('.stat-number');
-                counters.forEach(counter => {
-                    const target = parseInt(counter.getAttribute('data-target'));
-                    animateCounter(counter, target);
-                });
-                statsObserver.unobserve(entry.target);
-            }
+            image.alt = `${title}, view ${imageIndex + 1}`;
+            return image;
         });
-    }, { threshold: 0.5 });
-    
-    statsObserver.observe(statsSection);
-}
+        projectDialog.querySelector('.project-dialog-gallery').replaceChildren(...images);
+        projectDialog.showModal();
+    }
 
-// Add active state to navigation based on scroll position
-const sections = document.querySelectorAll('section[id]');
-const navItems = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
+    projectsGrid.addEventListener('click', (event) => {
+        const card = event.target.closest('[data-project-index]');
+        if (card) openProject(Number(card.dataset.projectIndex));
     });
 
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href') === `#${current}`) {
-            item.classList.add('active');
+    document.querySelectorAll('[data-project-link]').forEach((link) => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            const index = portfolioProjects.findIndex(([, , repo]) => repo === link.dataset.projectLink);
+            if (index < 0) return;
+            event.preventDefault();
+            openProject(index);
+        });
+    });
+
+    projectDialog.querySelector('.dialog-close').addEventListener('click', () => projectDialog.close());
+    projectDialog.addEventListener('click', (event) => {
+        if (event.target === projectDialog) projectDialog.close();
+    });
+}
+
+document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const tiles = [...gallery.querySelectorAll('.gallery-tile')];
+    const filters = [...gallery.querySelectorAll('[data-filter]')];
+    const count = gallery.querySelector('.gallery-count');
+
+    function updateCount() {
+        if (!count) return;
+        const shown = tiles.filter((tile) => !tile.hidden).length;
+        const total = shown === tiles.length ? '' : ` of ${tiles.length}`;
+        count.textContent = `${shown}${total} ${shown === 1 && !total ? 'image' : 'images'}`;
+    }
+
+    filters.forEach((filter) => {
+        filter.addEventListener('click', () => {
+            filters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+            tiles.forEach((tile) => {
+                tile.hidden = filter.dataset.filter !== 'All' && filter.dataset.filter !== tile.dataset.category;
+            });
+            updateCount();
+        });
+    });
+
+    updateCount();
+    const toolbar = gallery.querySelector('.gallery-toolbar');
+    if (toolbar) toolbar.hidden = false;
+
+    const lightbox = document.createElement('dialog');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('aria-labelledby', 'lightbox-title');
+    lightbox.innerHTML = `
+        <div class="dialog-bar">
+            <h2 id="lightbox-title"></h2>
+            <button class="dialog-close" type="button" aria-label="Close image preview" autofocus>×</button>
+        </div>
+        <figure>
+            <img alt="">
+            <figcaption>
+                <span aria-live="polite"></span>
+                <div class="lightbox-nav">
+                    <button type="button" data-step="-1" aria-label="Previous image">←</button>
+                    <button type="button" data-step="1" aria-label="Next image">→</button>
+                </div>
+            </figcaption>
+        </figure>`;
+    document.body.append(lightbox);
+
+    const heading = lightbox.querySelector('h2');
+    const image = lightbox.querySelector('img');
+    const caption = lightbox.querySelector('figcaption span');
+    const navigation = [...lightbox.querySelectorAll('[data-step]')];
+    let visibleTiles = [];
+    let currentIndex = 0;
+
+    function showImage(index) {
+        currentIndex = index;
+        const tile = visibleTiles[index];
+        const title = tile.querySelector('figcaption h3, figcaption h4');
+        heading.textContent = title?.textContent || 'Build photo';
+        heading.hidden = !title;
+        image.alt = tile.querySelector('img').alt;
+        image.src = tile.querySelector('a').href;
+        const category = tile.dataset.category;
+        caption.textContent = `${index + 1} / ${visibleTiles.length}${category ? ` · ${category}` : ''}`;
+    }
+
+    function step(direction) {
+        const next = (currentIndex + direction + visibleTiles.length) % visibleTiles.length;
+        showImage(next);
+    }
+
+    gallery.addEventListener('click', (event) => {
+        const link = event.target.closest('.gallery-image');
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        visibleTiles = tiles.filter((tile) => !tile.hidden);
+        showImage(visibleTiles.indexOf(link.closest('.gallery-tile')));
+        navigation.forEach((button) => {
+            button.disabled = visibleTiles.length < 2;
+        });
+        lightbox.showModal();
+    });
+
+    navigation.forEach((button) => {
+        button.addEventListener('click', () => step(Number(button.dataset.step)));
+    });
+
+    lightbox.querySelector('.dialog-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            step(event.key === 'ArrowLeft' ? -1 : 1);
         }
     });
 });
